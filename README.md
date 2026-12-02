@@ -151,28 +151,37 @@ SkyFire migration/source comparison notes are in
 - Windows SDK 10.0.22621 or newer
 - CMake 3.27 or newer
 - Boost 1.85 x64 for MSVC 14.3/14.4
-- Wampserver 3.4.2 with MySQL 5.7.44 (verified project database runtime)
+- A MySQL server (MySQL 8.4 LTS verified with Wampserver 3.4.3)
 - OpenSSL 1.1.1 or OpenSSL 3.x
 
 Tested local Windows layout:
 
 ```txt
-Wampserver: 3.4.2 64-bit
-Apache:     2.4.67
-PHP:        7.4.33
-MySQL:      5.7.44 (active project DBMS)
-MariaDB:    11.4.9 (installed with Wampserver, not the active project DBMS)
+Wampserver: 3.4.3 x64
+Apache:     2.4.71 x64
+PHP:        8.4.28 x64 (Apache module)
+MySQL:      8.4.13.1 (Wampserver package, server reports 8.4.13)
+CMake:      3.27.9
+C++:        Visual Studio 2022, MSVC v143 x64
 Boost:      C:/local/boost_1_85_0
 OpenSSL:    C:/Program Files/OpenSSL-Win64
 ```
+
+MoP 5.4.8 uses the local MySQL service at `127.0.0.1:3306`, with its own
+database user and schemas. The Wampserver MariaDB service is disabled. The
+previous MySQL 5.7.44 and MariaDB 11.4.9 data directories are available for
+rollback.
+
+The Windows preset and deployed `RelWithDebInfo` build use the MySQL 5.7.44
+client SDK and `libmysql.dll`.
 
 ### Linux
 
 - GCC 13+ or Clang 12+
 - CMake 3.27+
 - Boost 1.81+
-- MySQL 5.7-compatible server; other database engines/major versions are not part
-  of the currently verified project runtime
+- MySQL 5.7-compatible server for the existing Linux setup. The MySQL 8.4
+  runtime verification covers the Windows setup above.
 - OpenSSL 1.1.1 or 3.x
 
 ## Configure and Build on Windows
